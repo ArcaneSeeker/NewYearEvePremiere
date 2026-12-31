@@ -4,7 +4,7 @@
 
 ## Как смотреть
 
-1. В разделе **Releases** на GitHub скачайте `NewYearEvePremiere.exe`. Все записи уже внутри.
+1. [Скачайте NewYearEvePremiere.exe](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/latest/download/NewYearEvePremiere.exe) из [последнего релиза](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/latest). Все записи уже внутри.
 2. Запустите EXE. Если браузер не открылся, скопируйте в него адрес из окна программы.
 3. Нажмите **Начать эфир**, проверьте громкость и оставьте вкладку и окно программы открытыми.
 
@@ -52,13 +52,13 @@
 | `standalone.py`, `build_exe.py`, `build.bat` | Запуск и сборка автономного EXE |
 | `diagnostics/` | Тесты переходов между роликами |
 
-Для запуска из исходников установите Miniconda или Anaconda и скачайте код. В **Releases** выберите **один** архив — `NewYearEvePremiere-media.7z` или `NewYearEvePremiere-media.rar`. Распакуйте его рядом с `app.py` (пароль `4221`). Проверьте, что появился файл `media/audio/winter.mp4`.
+Для запуска из исходников установите Miniconda или Anaconda и скачайте код. В [Releases](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases) выберите **один** архив — `NewYearEvePremiere-media.7z` или `NewYearEvePremiere-media.rar`. Распакуйте его рядом с `app.py` (пароль `4221`). Проверьте, что появился файл `media/audio/winter.mp4`.
 
 Один раз запустите `setup.bat` для создания окружения Python 3.14, затем запускайте плеер через `start.cmd`.
 
 ### Как воспроизвести сборку EXE
 
-1. Установите Miniconda или Anaconda для Windows. В **Releases** скачайте исходный код и один медиаархив из одного и того же релиза.
+1. Установите Miniconda или Anaconda для Windows. В [Releases](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases) скачайте исходный код и один медиаархив из одного и того же релиза.
 2. Распакуйте код, затем архив с паролем `4221`. Папка `media` должна лежать рядом с `build.bat`.
 3. Откройте PowerShell в корне проекта и выполните `.\build.bat`. При первой сборке понадобится интернет. Скрипт подготовит Python 3.14 и установит PyInstaller 6.22.3 в отдельное окружение `.local/pack`.
 4. После сообщения `Ready` скопируйте `dist/NewYearEvePremiere.exe` в пустую папку и запустите его. Нажмите **Начать эфир**, затем **⚙ → T через 45 с**. Проверьте, что «Щедрик» сменяется курантами без внешней папки `media`.
