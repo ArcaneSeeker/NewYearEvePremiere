@@ -1,0 +1,326 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодняя премьера</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#174c45,#061b20 67%);color:ivory;font:16px "Segoe UI",sans-serif;height:100vh;overflow:hidden}
+video{position:absolute;width:100%;height:100%;background:black;display:none}
+time,main,footer{z-index:3}
+time{position:absolute;right:4vw;top:4vh;font:clamp(34px,5vw,100px) Georgia;letter-spacing:.04em;text-shadow:0 2px 9px black}
+main{position:absolute;top:44%;width:100%;text-align:center;transform:translateY(-50%)}
+h1{font:normal clamp(32px,6vw,112px)/1.12 Georgia,serif;margin:20px;color:#eed49d;text-wrap:balance}
+h1{display:flex;align-items:center;justify-content:center;gap:.45em}
+h1::before,h1::after{content:"✦";font-size:.55em}
+footer{position:absolute;bottom:0;width:100%;padding:55px 4vw 4vh;background:linear-gradient(transparent,#041314ed);transition:opacity .4s}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+button,input{font:inherit;border:1px solid #ffffff50;padding:10px 15px;border-radius:12px;background:#163434;color:white;color-scheme:dark}
+button{cursor:pointer}button:hover{border-color:gold}#play{background:#f6daa2;color:#132b28;font-weight:600}#full{margin-left:auto}
+.hide{cursor:none}.hide footer{opacity:0;pointer-events:none}
+#action{margin:clamp(18px,4vh,42px) auto 0;padding:0 16px}
+#action #play{font-size:20px;padding:15px 34px;border-radius:32px;box-shadow:0 5px 28px #efca8026}
+#action #play::before{content:"";display:inline-block;border:7px solid transparent;border-left:11px solid currentColor;margin-right:5px}
+#action #play:hover{background:#ffe5af}
+#hint{color:#d7e8e2;line-height:1.45;margin:14px auto 0;text-wrap:balance}
+#ready{color:#f6daa2;font-size:21px;font-weight:600}
+@media(max-height:540px){main{top:39%}h1{font-size:7vh;margin:8px}#action{margin-top:10px}#action #play{padding:8px 20px;font-size:16px}#hint{margin-top:5px}nav{margin-top:6px}footer{padding-top:0}}
+#gear{display:grid;place-items:center;padding:10px;color:#f6daa2}
+dialog{width:min(440px,94vw);padding:24px;color:ivory;background:#0d292a;border:1px solid #eed49d55;border-radius:20px;box-shadow:0 20px 70px #0008}
+dialog::backdrop{background:#020e12b8;backdrop-filter:blur(5px)}
+dialog h2{font:normal 27px Georgia;color:#eed49d;margin:0 0 24px}
+#close{float:right;border:none;background:none;padding:0 6px;font-size:24px}
+dialog input{display:block;width:100%;margin:8px 0 12px}
+dialog button:not(#close){width:100%}
+#apply{background:#f6daa2;color:#132b28;font-weight:600}
+dialog section{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #ffffff30;margin-top:20px;padding-top:20px}
+#begin{grid-column:1/-1}
+dialog p{margin:10px 0 0;color:#bdd2ca;font-size:14px}
+#queue{width:min(650px,95vw);padding:20px}
+#queue h2{margin-bottom:8px}
+#queueClose{float:right;width:auto;background:none;border:0;font-size:24px;padding:0 6px}
+#rows{max-height:60vh;overflow:auto;margin-top:12px;scrollbar-color:#567a71 transparent}
+#rows h3{position:sticky;top:0;background:#0d292a;color:#eed49d;font-size:14px;padding:9px;margin:0}
+.song{display:grid;grid-template-columns:9ch 1fr;gap:12px;padding:10px;border-top:1px solid #ffffff18;align-items:center}
+.song b{font-variant-numeric:tabular-nums;font-weight:500;color:#eed49d}
+.song small{display:block;color:#b1cec6;margin-top:3px}
+.song[aria-current]{background:#244c44;border-radius:9px;box-shadow:inset 3px 0 #f6daa2}
+.queueMore{text-align:center;color:#eed49d;font-size:26px;letter-spacing:4px;padding:8px 0}
+@media(max-width:550px){nav{gap:5px}nav button{padding:9px;font-size:14px}#gear{padding:7px}}
+</style>
+<video muted playsinline></video><time></time>
+<main><h1>Новогодняя премьера</h1><div id="info"></div>
+<div id="action">
+<button id="play" aria-describedby="hint" disabled>Начать эфир</button>
+<div id="ready" role="status" hidden>✓ Всё готово к началу</div>
+<p id="hint"></p>
+</div></main>
+<footer><div id="status">Загрузка…</div><nav>
+<button id="gear" title="Настройки T" aria-label="Настройки T" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="9" stroke-width="4" stroke-dasharray="3.1 3.969"/></svg></button>
+<button id="showQueue" aria-haspopup="dialog">Очередь</button>
+<button id="full">На весь экран</button>
+</nav></footer>
+<dialog aria-labelledby="settingsTitle">
+<button id="close" aria-label="Закрыть">×</button><h2 id="settingsTitle">Настройки T</h2>
+<label>Первый удар курантов<input type="datetime-local" step="1" id="target" required></label>
+<button id="apply">Применить</button>
+<section><button id="test">T через 45 с</button><button id="reset">Новый год</button>
+<button id="begin">T на начало</button></section>
+<p>«T на начало» запустит эфир с первой песни через 2 секунды.</p>
+</dialog>
+<dialog id="queue" aria-labelledby="queueTitle">
+<button id="queueClose" aria-label="Закрыть очередь">×</button>
+<h2 id="queueTitle">Очередь треков</h2>
+<p id="queueInfo"></p><div id="rows"></div>
+</dialog>
+<script type="module">
+const $=s=>document.querySelector(s), input=$('#target'), status=$('#status')
+const tracks=await (await fetch('/tracks')).json()
+const first=tracks.map((_,i)=>i), repeat=first.filter(i=>i!==19)
+const lengthOf=list=>list.reduce((s,i)=>s+tracks[i].d,0)
+const lead=lengthOf(first.slice(0,19))+30.938, total=lengthOf(first), cycle=lengthOf(repeat)
+const now=()=>Date.now()/1000
+function holiday(date=new Date()){
+ const inFirstWeek=date.getMonth()===0&&date.getDate()<=7
+ return new Date(date.getFullYear()+(inFirstWeek?0:1),0,1).getTime()/1000
+}
+let T,ctx,active=false,current='',timer,origin
+const cache=new Map(),nodes=new Map()
+function locate(t){
+ let start=T-lead,list=first
+ if(t>=start+total){
+   start+=total+Math.floor((t-start-total)/cycle)*cycle
+   list=repeat
+ }
+ for(const i of list){
+   const end=start+tracks[i].d
+   if(t<end)return {i,start,end}
+   start=end
+ }
+ return {i:0,start,end:start+tracks[0].d}
+}
+let vid=$('video'), spare=vid.cloneNode(), scene='', nextFrame=0
+vid.after(spare)
+const firstPicture={0:.62,2:.21}, tail={0:.65,17:9.5,19:1.75}
+function pictureTime(id,pos){
+ return Math.max(firstPicture[id]||0,Math.min(pos,tracks[id].d-(tail[id]||0)))
+}
+// Keep the outgoing native video opaque underneath the incoming layer.
+let releaseAt=0
+function switchLayer(){
+ const previous=vid
+ vid=spare
+ spare=previous
+ spare.pause()
+ spare.style.zIndex='0'
+ vid.style.zIndex='1'
+ const same=vid.src===spare.src
+ const fade=scene&&!same
+ vid.style.transition=fade?'opacity 180ms linear':'none'
+ vid.style.opacity='1'
+ releaseAt=now()+(fade ? .25 : .09)
+ $('main').hidden=true
+}
+for(const v of [vid,spare]){
+ v.muted=true
+ v.preload='auto'
+ v.style.display='block'
+ v.style.opacity='0'
+}
+function prepare(v,id){
+ const src=id===1?'/winter.mp4':'/v'+id
+ if(v.getAttribute('src')!==src){
+   v.pause()
+   v.src=src
+ }
+ const head=firstPicture[id]||0
+ if(v.paused&&v.readyState>=1&&!v.seeking&&Math.abs(v.currentTime-head)>.01)v.currentTime=head
+}
+function draw(){
+ if(!active)return
+ nextFrame=requestAnimationFrame(draw)
+ const t=now(), a=locate(t), id=tracks[a.i].v
+ if(releaseAt&&t>=releaseAt){
+   spare.style.transition='none'
+   spare.style.opacity='0'
+   releaseAt=0
+ }
+ if(t<a.start){
+   if(a.start-t<12)prepare(spare,id)
+   return
+ }
+ // Adjacent fireplace tracks share one continuous timeline.
+ let start=a.start,end=a.end
+ if(id===1){
+   for(let j=a.i-1;j>=0&&tracks[j].v===1;j--)start-=tracks[j].d
+   for(let j=a.i+1;j<tracks.length&&tracks[j].v===1;j++)end+=tracks[j].d
+ }
+ const elapsed=t-start
+ const key=id+':'+Math.round(start*1000)
+ const offset=id===1?elapsed:pictureTime(id,elapsed)
+ if(scene!==key){
+   prepare(spare,id)
+   if(spare.readyState<2||spare.seeking)return
+   if(offset>.15&&offset<spare.duration&&Math.abs(spare.currentTime-offset)>.15){
+     spare.currentTime=offset
+     spare.play().catch(()=>{})
+     return
+   }
+   // Let the fireplace keep moving until the first visible frame of the clip.
+   if(scene && vid.getAttribute('src')==='/winter.mp4' && elapsed<(firstPicture[id]||0))return
+   switchLayer()
+   scene=key
+
+ }
+ if(!vid.seeking&&offset<vid.duration&&Math.abs(vid.currentTime-offset)>.15)vid.currentTime=offset
+ const hold=id!==1&&offset!==elapsed
+ if(hold&&!vid.paused)vid.pause()
+ if(!hold&&vid.paused&&!vid.ended)vid.play().catch(()=>{})
+ if(releaseAt)return
+ if(end-t<12)prepare(spare,tracks[locate(end+.001).i].v)
+
+}
+function clear(){
+ for(const n of nodes.values())n.stop()
+ nodes.clear();current='';scene=''
+ releaseAt=0
+ cancelAnimationFrame(nextFrame)
+ for(const v of [vid,spare]){v.pause();v.style.transition='none';v.style.opacity='0'}
+ if(active)nextFrame=requestAnimationFrame(draw)
+ $('main').hidden=false
+ document.body.classList.remove('hide')
+}
+function setTarget(t){
+ T=t
+ const date=new Date(t*1000)
+ input.value=new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,19)
+ input.defaultValue=input.value
+ clear();tick()
+}
+function clockBase(){
+ const stamp=ctx.getOutputTimestamp?.()
+ if(stamp?.performanceTime && stamp.contextTime>0)
+   return now()-(performance.now()-stamp.performanceTime)/1000-stamp.contextTime
+ return now()-ctx.currentTime+(ctx.baseLatency||0)+(ctx.outputLatency||0)
+}
+function schedule({i,start,end}){
+ if(nodes.has(start))return
+ if(!cache.has(i)){
+   cache.set(i,null)
+   fetch('/a'+i).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>{
+     cache.set(i,b);tick()
+   }).catch(e=>{status.textContent='Ошибка звука '+e;cache.delete(i)})
+ }
+ const buffer=cache.get(i)
+ if(!buffer)return
+ const node=ctx.createBufferSource()
+ node.buffer=buffer;node.connect(ctx.destination)
+ const when=start-clockBase(),at=Math.max(ctx.currentTime+.015,when)
+ if(at-when>=buffer.duration)return
+ node.start(at,at-when)
+ nodes.set(start,node)
+}
+function tick(){
+ const t=now(), date=new Date()
+ $('time').textContent=date.toTimeString().slice(0,5)
+ const a=locate(t),b=locate(a.end+.001),track=tracks[a.i],pos=t-a.start
+ const wait=Math.ceil(-pos)
+ const premiere=(wait>0?'Начало ':'Премьера началась ')+new Date((T-lead)*1000).toLocaleString('ru')
+ $('#info').textContent=premiere+(wait>0?' · осталось '+Math.floor(wait/86400)+' дн. '+new Date(wait%86400*1000).toISOString().slice(11,19):'')
+ if(queue.open)updateQueue(t,a,premiere)
+ const hint=active
+   ? (wait>0?'Оставьте страницу открытой.':'Подключаемся к эфиру…')
+   : (wait>0?'Нажмите заранее, чтобы в назначенное время эфир начался со звуком.':'Эфир уже идёт. Нажмите, чтобы присоединиться со звуком.')
+ if($('#hint').textContent!==hint)$('#hint').textContent=hint
+ $('#ready').hidden=!active||wait<=0
+ status.textContent=(pos<0?'Далее　':'Сейчас в эфире　')+track.title+'　 /　 T '+new Date(T*1000).toLocaleString('ru')
+ if(!active)return
+ const base=t-ctx.currentTime
+ if(Math.abs(base-origin)>.18)clear()
+ origin=base
+ for(const [k,n] of nodes)if(k!==a.start&&k!==b.start){n.stop();nodes.delete(k)}
+ for(const k of cache.keys())if(k!==a.i&&k!==b.i)cache.delete(k)
+ if(pos< -12)return
+ schedule(a)
+ if(a.end-t<12)schedule(b)
+ if(pos>=0&&current!==a.start){
+   if(!current)reveal()
+   current=a.start
+ }
+
+}
+function reveal(){
+ document.body.classList.remove('hide');clearTimeout(timer)
+ timer=setTimeout(()=>{if(active&&current&&!settings.open&&!queue.open)document.body.classList.add('hide')},3500)
+}
+document.onmousemove=document.onpointerdown=reveal
+$('#play').onclick=async()=>{
+ ctx??=new AudioContext()
+ await ctx.resume();active=!active;clear();origin=now()-ctx.currentTime
+ const button=$('#play')
+ button.textContent=active?'Остановить':'Начать эфир'
+ if(active)button.removeAttribute('aria-describedby')
+ else button.setAttribute('aria-describedby','hint')
+ $(active?'nav':'#action').prepend(button)
+ tick()
+}
+const settings=$('dialog')
+const queue=$('#queue'),rows=$('#rows')
+const credits=tracks.map(t=>[t.artist,t.name])
+let shown=''
+function updateQueue(t,a,premiere){
+ const key=T+'|'+a.start+'|'+(t>=a.start)
+ if(key===shown)return
+ shown=key
+ const elapsed=t-(T-lead)
+ const pass=elapsed<total?0:1+Math.floor((elapsed-total)/cycle)
+ let stamp=T-lead+(pass?total+(pass-1)*cycle:0)
+ $('#queueInfo').textContent=premiere+(pass?' · Повтор №'+pass:'')
+ rows.replaceChildren()
+ let day='',selected
+ const currentList=pass?repeat:first
+ for(const [index,i] of [...currentList,...repeat].entries()){
+   const nextCycle=index===currentList.length
+   const date=new Date(stamp*1000)
+   if(nextCycle||day!==date.toDateString()){
+     day=date.toDateString()
+     const heading=document.createElement('h3')
+     heading.textContent=(nextCycle?'Повтор №'+(pass+1)+' · ':'')+date.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})
+     rows.append(heading)
+   }
+   const row=document.createElement('div')
+   row.className='song'
+   const clock=document.createElement('b'),name=document.createElement('span'),artist=document.createElement('small')
+   clock.textContent=date.toTimeString().slice(0,8)
+   name.textContent=credits[i][1]
+   artist.textContent=i===19?'Первый удар в '+new Date(T*1000).toTimeString().slice(0,8):credits[i][0]
+   if(index<currentList.length&&i===a.i&&t>=a.start){
+     selected=row
+     row.setAttribute('aria-current','true')
+     artist.textContent='Сейчас · '+artist.textContent
+   }
+   name.append(artist);row.append(clock,name);rows.append(row)
+   stamp+=tracks[i].d
+ }
+ const more=document.createElement('div')
+ more.className='queueMore'
+ more.setAttribute('role','img')
+ more.setAttribute('aria-label','Плейлист продолжается')
+ more.textContent='•••'
+ rows.append(more)
+ if(selected)selected.scrollIntoView({block:'center'})
+ else rows.scrollTop=0
+}
+$('#showQueue').onclick=()=>{shown='';queue.showModal();reveal();tick()}
+$('#queueClose').onclick=()=>queue.close()
+queue.onclose=reveal
+$('#gear').onclick=()=>{input.value=input.defaultValue;settings.showModal();reveal()}
+$('#close').onclick=()=>settings.close()
+settings.onclose=reveal
+function choose(t){setTarget(t);settings.close()}
+$('#apply').onclick=()=>{if(input.reportValidity())choose(new Date(input.value).getTime()/1000)}
+$('#test').onclick=()=>choose(Math.ceil(now()+45))
+$('#reset').onclick=()=>choose(holiday())
+$('#begin').onclick=()=>{
+ choose(now()+lead+2)
+ if(!active)$('#play').click()
+}
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+setTarget(holiday());$('#play').disabled=false;setInterval(tick,100)
+</script></html>
