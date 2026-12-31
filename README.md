@@ -4,15 +4,21 @@
 
 ## Как смотреть
 
-1. [Скачайте NewYearEvePremiere.exe](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/latest/download/NewYearEvePremiere.exe) из [последнего релиза](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/latest). Все записи уже внутри.
-2. Запустите EXE. Если браузер не открылся, скопируйте в него адрес из окна программы.
-3. Нажмите **Начать эфир**, проверьте громкость и оставьте вкладку и окно программы открытыми.
+Выберите версию для Windows. Все записи уже внутри EXE.
+
+| Версия | После «Щедрика» | Скачать |
+| --- | --- | --- |
+| [Оригинал · v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) | Куранты | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.0/NewYearEvePremiere.exe) |
+| [Schulmann edition · v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1) | Обращение Екатерины Шульман, затем куранты | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.1/NewYearEvePremiere-Schulmann.exe) |
+
+1. Запустите EXE. Если браузер не открылся, скопируйте в него адрес из окна программы.
+2. Нажмите **Начать эфир**, проверьте громкость и оставьте вкладку и окно программы открытыми.
 
 До начала вы увидите обратный отсчёт, а если эфир уже идёт — услышите текущую песню с нужного момента.
 
-В полночь прозвучат куранты, после которых заиграет Патриотическая песня Глинки. Затем прозвучит *Happy New Year*, и плейлист пойдёт по кругу без курантов и гимна. С 1 по 7 января включительно плеер продолжает эфир с текущего момента, с 8 января ждёт следующего Нового года.
+В полночь прозвучат куранты, после которых заиграет Патриотическая песня Глинки. Затем прозвучит *Happy New Year*, и плейлист пойдёт по кругу без обращения, курантов и гимна. С 1 по 7 января включительно плеер продолжает эфир с текущего момента, с 8 января ждёт следующего Нового года.
 
-**Очередь** показывает время начала треков. Для репетиции откройте ⚙ и выберите **T через 45 с**. Через 45 секунд прозвучит первый удар. **Новый год** вернёт обычное расписание.
+**Очередь** показывает время начала треков. Для репетиции откройте ⚙ и выберите **T через 45 с**. Через 45 секунд прозвучит первый удар. В Schulmann edition кнопка **К обращению** включит последние пять секунд «Щедрика» перед обращением. **Новый год** вернёт обычное расписание.
 
 ### Плейлист
 
@@ -35,8 +41,9 @@
 17. Perry Como — Catch a Falling Star
 18. ABBA — I Have a Dream
 19. Хор Верьовки — Щедрик
-20. Куранты
-21. ABBA — Happy New Year
+20. Екатерина Шульман — Новогоднее обращение 2027 *(только Schulmann edition)*
+21. Куранты
+22. ABBA — Happy New Year
 
 ## Исходный код
 
@@ -50,18 +57,30 @@
 | `web/` | Интерфейс, расписание, плеер и иконка |
 | `media/` | Звук в `audio/`, клипы в `video/`, исходные материалы в `sources/` |
 | `standalone.py`, `build_exe.py`, `build.bat` | Запуск и сборка автономного EXE |
+| `schulmann.py`, `playlist_schulmann.json`, `web/schulmann.html` | Сервер, плейлист и интерфейс Schulmann edition |
+| `start_schulmann.cmd`, `build_schulmann.bat`, `build_schulmann.py` | Запуск и сборка Schulmann edition |
 | `diagnostics/` | Тесты переходов между роликами |
 
-Для запуска из исходников установите Miniconda или Anaconda и скачайте код. В [Releases](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases) выберите **один** архив — `NewYearEvePremiere-media.7z` или `NewYearEvePremiere-media.rar`. Распакуйте его рядом с `app.py` (пароль `4221`). Проверьте, что появился файл `media/audio/winter.mp4`.
+### Запуск из исходников
 
-Один раз запустите `setup.bat` для создания окружения Python 3.14, затем запускайте плеер через `start.cmd`.
+1. Установите Miniconda или Anaconda для Windows и распакуйте [исходный код v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/archive/refs/tags/v1.0.1.zip). Он включает обе версии.
+2. Распакуйте один архив медиатеки из [v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) рядом с `app.py`. Для Schulmann edition туда же распакуйте один архив обращения из [v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1). Выберите 7z или RAR. Пароль для всех архивов — `4221`.
+3. Запустите `setup.bat`. Для оригинала откройте `start.cmd`.
+
+**Только для Schulmann edition** один раз извлеките звук из MP4. Установите FFmpeg и выполните в PowerShell из корня проекта:
+
+```powershell
+$video = (Get-ChildItem .\media\video -File -Filter '*ahP-_LYVYYk*.mp4').FullName
+ffmpeg -n -i "$video" -map 0:a:0 -vn -c:a flac .\media\audio\schulmann.flac
+```
+
+Запускайте эту версию через `start_schulmann.cmd`.
 
 ### Как воспроизвести сборку EXE
 
-1. Установите Miniconda или Anaconda для Windows. В [Releases](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases) скачайте исходный код и один медиаархив из одного и того же релиза.
-2. Распакуйте код, затем архив с паролем `4221`. Папка `media` должна лежать рядом с `build.bat`.
-3. Откройте PowerShell в корне проекта и выполните `.\build.bat`. При первой сборке понадобится интернет. Скрипт подготовит Python 3.14 и установит PyInstaller 6.22.3 в отдельное окружение `.local/pack`.
-4. После сообщения `Ready` скопируйте `dist/NewYearEvePremiere.exe` в пустую папку и запустите его. Нажмите **Начать эфир**, затем **⚙ → T через 45 с**. Проверьте, что «Щедрик» сменяется курантами без внешней папки `media`.
+Подготовьте медиа по инструкции выше и запустите `build.bat` для оригинала или `build_schulmann.bat` для Schulmann edition. При первой сборке понадобится интернет. Скрипт использует Python 3.14 и PyInstaller 6.22.3.
+
+После сообщения `Ready` запустите EXE из `dist/` в пустой папке и проверьте переходы через меню ⚙.
 
 ### Свой плейлист
 
