@@ -4,19 +4,19 @@
 
 ## Как смотреть
 
-Выберите версию для Windows. Все записи уже внутри EXE.
+Выберите версию для Windows. В обеих версиях первый удар курантов прозвучит ровно в **00:00 по местному времени**. Все записи уже внутри EXE.
 
-| Версия | После «Щедрика» | Скачать |
+| Версия | Что прозвучит перед курантами | Скачать |
 | --- | --- | --- |
-| [Оригинал · v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) | Куранты | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.0/NewYearEvePremiere.exe) |
-| [Schulmann edition · v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1) | Обращение Екатерины Шульман, затем куранты | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.1/NewYearEvePremiere-Schulmann.exe) |
+| [Оригинал · v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) | «Щедрик» | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.0/NewYearEvePremiere.exe) |
+| [Schulmann edition · v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1) | Новогоднее обращение Екатерины Шульман | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.1/NewYearEvePremiere-Schulmann.exe) |
 
 1. Запустите EXE. Если браузер не открылся, скопируйте в него адрес из окна программы.
 2. Нажмите **Начать эфир**, проверьте громкость и оставьте вкладку и окно программы открытыми.
 
 До начала вы увидите обратный отсчёт, а если эфир уже идёт — услышите текущую песню с нужного момента.
 
-В полночь прозвучат куранты, после которых заиграет Патриотическая песня Глинки. Затем прозвучит *Happy New Year*, и плейлист пойдёт по кругу без обращения, курантов и гимна. С 1 по 7 января включительно плеер продолжает эфир с текущего момента, с 8 января ждёт следующего Нового года.
+После боя курантов заиграет Патриотическая песня Глинки. Затем прозвучит *Happy New Year*, и плейлист пойдёт по кругу без обращения, курантов и гимна. С 1 по 7 января включительно плеер продолжает эфир с текущего момента, с 8 января ждёт следующего Нового года.
 
 **Очередь** показывает время начала треков. Для репетиции откройте ⚙ и выберите **T через 45 с**. Через 45 секунд прозвучит первый удар. В Schulmann edition кнопка **К обращению** включит последние пять секунд «Щедрика» перед обращением. **Новый год** вернёт обычное расписание.
 
