@@ -60,6 +60,10 @@ def winter_range(start,end):
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path == '/favicon.ico':
+            self.send_response(204)
+            self.end_headers()
+            return
         if self.path in ('/', '/tracks'):
             data = (root/'web'/'index.html').read_bytes() if self.path=='/' else json.dumps(tracks).encode()
             self.send_response(200)
@@ -71,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         path = files.get(self.path)
         if not path:
-            return self.send_error(404)
+            return self.send_error(404, 'Not Found: ' + ascii(self.path.partition('?')[0])[:200])
         continuous = self.path == '/winter.mp4'
         size = winter_size if continuous else path.stat().st_size
         r = re.fullmatch(r'bytes=(\d+)-(\d*)',self.headers.get('Range',''))
