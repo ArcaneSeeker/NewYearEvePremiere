@@ -61,8 +61,12 @@ def winter_range(start,end):
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/favicon.ico':
-            self.send_response(204)
+            icon = (root / 'web' / 'favicon.ico').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', 'image/x-icon')
+            self.send_header('Content-Length', str(len(icon)))
             self.end_headers()
+            self.wfile.write(icon)
             return
         if self.path in ('/', '/tracks'):
             data = (root/'web'/'index.html').read_bytes() if self.path=='/' else json.dumps(tracks).encode()
