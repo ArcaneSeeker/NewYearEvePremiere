@@ -6,10 +6,10 @@
 
 Выберите версию для Windows. В обеих версиях первый удар курантов прозвучит ровно в **00:00 по местному времени**. Все записи уже внутри EXE.
 
-| Версия | Что прозвучит перед курантами | Скачать |
+| Версия | Порядок эфира | Скачать |
 | --- | --- | --- |
-| [Оригинал · v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) | «Щедрик» | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.0/NewYearEvePremiere.exe) |
-| [Schulmann edition · v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1) | Новогоднее обращение Екатерины Шульман | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.1/NewYearEvePremiere-Schulmann.exe) |
+| [Оригинал · v1.0.0](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.0) | Музыка → куранты (без обращения) | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.0/NewYearEvePremiere.exe) |
+| [Schulmann edition · v1.0.1](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/tag/v1.0.1) | Музыка → новогоднее обращение Екатерины Шульман → куранты | [EXE](https://github.com/ArcaneSeeker/NewYearEvePremiere/releases/download/v1.0.1/NewYearEvePremiere-Schulmann.exe) |
 
 1. Запустите EXE. Если браузер не открылся, скопируйте в него адрес из окна программы.
 2. Нажмите **Начать эфир**, проверьте громкость и оставьте вкладку и окно программы открытыми.
